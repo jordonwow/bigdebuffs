@@ -2090,7 +2090,10 @@ function BigDebuffs:GetNameplatesPriority(id)
     return self.db.profile.priority[self.Spells[id].type] or 0
 end
 
-if LibClassicDurations then
+-- Classic Era 1.15.9 removed CompactUnitFrame_UtilSetBuff (CompactUnitFrames moved
+-- to the private aura system). Guard the hook so the file finishes loading;
+-- everything below this point (nameplates, raid frame icons) would otherwise never run.
+if LibClassicDurations and type(CompactUnitFrame_UtilSetBuff) == "function" then
     hooksecurefunc("CompactUnitFrame_UtilSetBuff", function(buffFrame, unit, index, filter)
         if not LibClassicDurations then return end
         local name, icon, count, debuffType, duration, expirationTime, unitCaster,
